@@ -150,6 +150,21 @@ const STANDARD_PAIRS = {
     yahooTicker: 'EURJPY=X',
     typicalSpreadPips: { ON: 0.15, TN: 0.15, SN: 0.15, '1W': 0.25, '2W': 0.35, '1M': 0.5, '2M': 0.7, '3M': 0.9, '6M': 1.4, '9M': 1.8, '1Y': 2.3, '2Y': 3.8, '3Y': 5.2, '5Y': 8.0 }
   },
+  EURCHF: {
+    symbol: 'EURCHF',
+    lhs: 'EUR',
+    rhs: 'CHF',
+    base: 'EUR',
+    quote: 'CHF',
+    name: 'EUR:CHF',
+    label: 'EUR:CHF (LHS: EUR | RHS: CHF)',
+    spotLag: 2,
+    pipSize: 0.0001,
+    quoteDecimals: 5,
+    pipDecimals: 1,
+    yahooTicker: 'EURCHF=X',
+    typicalSpreadPips: { ON: 0.15, TN: 0.15, SN: 0.15, '1W': 0.25, '2W': 0.35, '1M': 0.45, '2M': 0.65, '3M': 0.8, '6M': 1.3, '9M': 1.7, '1Y': 2.2, '2Y': 3.5, '3Y': 5.0, '5Y': 7.5 }
+  },
   USDEUR: {
     symbol: 'USDEUR',
     lhs: 'USD',
@@ -302,6 +317,23 @@ const STANDARD_PAIRS = {
     isInverted: true,
     underlyingPair: 'EURJPY',
     typicalSpreadPips: { '1M': 0.5 }
+  },
+  CHFEUR: {
+    symbol: 'CHFEUR',
+    lhs: 'CHF',
+    rhs: 'EUR',
+    base: 'CHF',
+    quote: 'EUR',
+    name: 'CHF:EUR',
+    label: 'CHF:EUR (LHS: CHF | RHS: EUR)',
+    spotLag: 2,
+    pipSize: 0.0001,
+    quoteDecimals: 5,
+    pipDecimals: 1,
+    yahooTicker: 'EURCHF=X',
+    isInverted: true,
+    underlyingPair: 'EURCHF',
+    typicalSpreadPips: { ON: 0.15, TN: 0.15, SN: 0.15, '1W': 0.25, '2W': 0.35, '1M': 0.45, '2M': 0.65, '3M': 0.8, '6M': 1.3, '9M': 1.7, '1Y': 2.2, '2Y': 3.5, '3Y': 5.0, '5Y': 7.5 }
   }
 };
 
