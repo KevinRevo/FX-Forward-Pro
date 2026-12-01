@@ -27,12 +27,16 @@ function calculateOutrightForward(spot, baseRatePct, quoteRatePct, days, baseBas
   let rQuote = quoteRatePct / 100;
 
   if (baseCcy !== 'USD' && quoteCcy === 'USD') {
-    // Non-USD base (EURUSD, GBPUSD, AUDUSD, NZDUSD): basis is on base leg
+    // Non-USD base (EURUSD, GBPUSD, AUDUSD, NZDUSD, CHFUSD): basis is on base leg
     rBase += (xccyBps / 10000);
   } else if (baseCcy === 'USD' && quoteCcy !== 'USD') {
     // Non-USD quote (USDEUR, USDJPY, USDCHF, USDCAD): basis is on quote leg
     rQuote += (xccyBps / 10000);
+  } else if (pair.isInverted) {
+    // Inverted non-USD cross (e.g. CHFEUR = 1/EURCHF): apply triangulated basis to base leg for exact parity
+    rBase += (xccyBps / 10000);
   } else {
+    // Direct non-USD cross (e.g. EURCHF, EURGBP, EURJPY): apply triangulated basis to quote leg
     rQuote += (xccyBps / 10000);
   }
 
