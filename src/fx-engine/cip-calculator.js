@@ -211,7 +211,8 @@ async function calculateBrokenDateForward(pairKey, tradeDateStr, targetMaturityS
     ? parseFloat(options.quoteRate)
     : interpolateRateForDays(quoteCurve, days);
 
-  const xccyBps = applyXccy ? getCrossCurrencyBasisBps(pairKey, tradeDateStr, days > 90 ? '6M' : '3M') : 0;
+  const basisTenor = days > 540 ? '2Y' : (days > 270 ? '1Y' : (days > 90 ? '6M' : '3M'));
+  const xccyBps = applyXccy ? getCrossCurrencyBasisBps(pairKey, tradeDateStr, basisTenor) : 0;
 
   const fwdMid = calculateOutrightForward(
     spotMid,
