@@ -115,7 +115,7 @@ const HISTORICAL_REGIMES = [
       CAD: { ON: 3.10, '1M': 3.10, '3M': 3.05, '6M': 3.00, '1Y': 3.00, '2Y': 3.10, '3Y': 3.20, '5Y': 3.35 },
       AUD: { ON: 3.85, '1M': 3.85, '3M': 3.80, '6M': 3.80, '1Y': 3.80, '2Y': 3.85, '3Y': 3.95, '5Y': 4.10 }
     },
-    basisBps: { EURUSD: -18, GBPUSD: -9, USDJPY: -38, USDCHF: -14, USDCAD: -4, AUDUSD: -6, EURGBP: 0, EURCHF: 4 }
+    basisBps: { EURUSD: -6, GBPUSD: -6, USDJPY: -32, USDCHF: -16, USDCAD: -4, AUDUSD: -5, EURGBP: 0, EURCHF: -2 }
   },
   {
     date: '2026-08-25', // Bloomberg Interbank Benchmark Calibration (25 Aug 2026, SNB SARON -0.060%)
@@ -128,7 +128,7 @@ const HISTORICAL_REGIMES = [
       CAD: { ON: 3.10, '1M': 3.10, '3M': 3.05, '6M': 3.00, '1Y': 3.00, '2Y': 3.10, '3Y': 3.20, '5Y': 3.35 },
       AUD: { ON: 3.85, '1M': 3.85, '3M': 3.80, '6M': 3.80, '1Y': 3.80, '2Y': 3.85, '3Y': 3.95, '5Y': 4.10 }
     },
-    basisBps: { EURUSD: -19, GBPUSD: -9, USDJPY: -38, USDCHF: -12, USDCAD: -4, AUDUSD: -6, EURGBP: 0, EURCHF: 7 }
+    basisBps: { EURUSD: -6, GBPUSD: -6, USDJPY: -32, USDCHF: -16, USDCAD: -4, AUDUSD: -5, EURGBP: 0, EURCHF: -2 }
   },
   {
     date: '2026-10-28', // Active Live Market Benchmark (SNB SARON -0.057%)
@@ -141,7 +141,7 @@ const HISTORICAL_REGIMES = [
       CAD: { ON: 3.10, '1M': 3.10, '3M': 3.05, '6M': 3.00, '1Y': 3.00, '2Y': 3.10, '3Y': 3.20, '5Y': 3.35 },
       AUD: { ON: 3.85, '1M': 3.85, '3M': 3.80, '6M': 3.80, '1Y': 3.80, '2Y': 3.85, '3Y': 3.95, '5Y': 4.10 }
     },
-    basisBps: { EURUSD: -15, GBPUSD: -8, USDJPY: -35, USDCHF: -10, USDCAD: -4, AUDUSD: -5, EURGBP: 0, EURCHF: 5 }
+    basisBps: { EURUSD: -6, GBPUSD: -6, USDJPY: -32, USDCHF: -16, USDCAD: -4, AUDUSD: -5, EURGBP: 0, EURCHF: -2 }
   },
   {
     date: '2026-11-19', // Real NY Fed SOFR 3.91%, ECB ESTR 2.441% & SNB SARON -0.037%
@@ -154,7 +154,7 @@ const HISTORICAL_REGIMES = [
       CAD: { ON: 3.10, '1M': 3.10, '3M': 3.05, '6M': 3.00, '1Y': 3.00, '2Y': 3.10, '3Y': 3.20, '5Y': 3.35 },
       AUD: { ON: 3.85, '1M': 3.85, '3M': 3.80, '6M': 3.80, '1Y': 3.80, '2Y': 3.85, '3Y': 3.95, '5Y': 4.10 }
     },
-    basisBps: { EURUSD: -15, GBPUSD: -8, USDJPY: -35, USDCHF: -10, USDCAD: -4, AUDUSD: -5, EURGBP: 0, EURCHF: 5 }
+    basisBps: { EURUSD: -6, GBPUSD: -6, USDJPY: -32, USDCHF: -16, USDCAD: -4, AUDUSD: -5, EURGBP: 0, EURCHF: -2 }
   },
   {
     date: '2026-11-26', // Active Live Market Benchmark (NY Fed SOFR 3.94%, ECB ESTR 2.444%, SNB SARON -0.037%)
@@ -167,7 +167,7 @@ const HISTORICAL_REGIMES = [
       CAD: { ON: 3.10, '1M': 3.10, '3M': 3.05, '6M': 3.00, '1Y': 3.00, '2Y': 3.10, '3Y': 3.20, '5Y': 3.35 },
       AUD: { ON: 3.85, '1M': 3.85, '3M': 3.80, '6M': 3.80, '1Y': 3.80, '2Y': 3.85, '3Y': 3.95, '5Y': 4.10 }
     },
-    basisBps: { EURUSD: -15, GBPUSD: -8, USDJPY: -35, USDCHF: -10, USDCAD: -4, AUDUSD: -5, EURGBP: 0, EURCHF: 5 }
+    basisBps: { EURUSD: -6, GBPUSD: -6, USDJPY: -32, USDCHF: -16, USDCAD: -4, AUDUSD: -5, EURGBP: 0, EURCHF: -2 }
   }
 ];
 
@@ -729,8 +729,17 @@ function interpolateHistoricalSpot(pairKey, dateStr) {
  * Get the full interest rate yield curve for a given currency on a historical date.
  * Returns { ON, 1W, 2W, 1M, 2M, 3M, 6M, 9M, 1Y, 2Y, 3Y, 5Y } as annualized percentages.
  */
+const ustYearCsvCache = new Map();
+
 function getYieldCurve(currency, dateStr) {
   const ccy = currency.toUpperCase();
+
+  // 1. Prefer full official central-bank term structure (US Treasury->SOFR OIS / ECB YC) when cached
+  const fullCurve = memoryCache.curves.get(`${ccy}_${dateStr}`);
+  if (fullCurve && fullCurve.ON != null && fullCurve['1Y'] != null) {
+    return enrichCurve(fullCurve);
+  }
+
   const sortedRegimes = [...HISTORICAL_REGIMES].sort((a, b) => new Date(a.date) - new Date(b.date));
 
   let curvePoints = null;
@@ -783,73 +792,181 @@ function getYieldCurve(currency, dateStr) {
 async function fetchLiveBenchmarkRates(dateStr) {
   const todayStr = new Date().toISOString().split('T')[0];
   const isTodayOrRecent = (dateStr >= todayStr);
+  const dObj = new Date(dateStr);
+  const startD10 = new Date(dObj.getTime() - 10 * 86400000).toISOString().split('T')[0];
+  const year = dateStr.slice(0, 4);
 
-  // 1. NY Fed SOFR
+  const tasks = [];
+
+  // 1. NY Fed SOFR ON
   if (!memoryCache.rates.has(`USD_${dateStr}`)) {
-    try {
-      let url;
-      if (isTodayOrRecent) {
-        url = 'https://markets.newyorkfed.org/api/rates/secured/sofr/last/1.json';
-      } else {
-        const d = new Date(dateStr);
-        const startD = new Date(d.getTime() - 7 * 86400000).toISOString().split('T')[0];
-        url = `https://markets.newyorkfed.org/api/rates/secured/sofr/search.json?startDate=${startD}&endDate=${dateStr}`;
-      }
-      const res = await fetch(url, { signal: AbortSignal.timeout(3000) });
-      if (res.ok) {
-        const json = await res.json();
-        const list = json.refRates;
-        if (list && list.length > 0 && list[0].percentRate != null) {
-          memoryCache.rates.set(`USD_${dateStr}`, Number(list[0].percentRate));
+    tasks.push((async () => {
+      try {
+        const url = isTodayOrRecent
+          ? 'https://markets.newyorkfed.org/api/rates/secured/sofr/last/1.json'
+          : `https://markets.newyorkfed.org/api/rates/secured/sofr/search.json?startDate=${startD10}&endDate=${dateStr}`;
+        const res = await fetch(url, { signal: AbortSignal.timeout(3500) });
+        if (res.ok) {
+          const json = await res.json();
+          const list = json.refRates;
+          if (list && list.length > 0 && list[0].percentRate != null) {
+            memoryCache.rates.set(`USD_${dateStr}`, Number(list[0].percentRate));
+          }
         }
-      }
-    } catch (e) {}
+      } catch (e) {}
+    })());
   }
 
-  // 2. ECB €STR
+  // 2. US Treasury Full Daily Yield Curve (cached per year)
+  if (!memoryCache.curves.has(`USD_${dateStr}`)) {
+    tasks.push((async () => {
+      try {
+        let lines = ustYearCsvCache.get(year);
+        if (!lines) {
+          const url = `https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/${year}/all?type=daily_treasury_yield_curve&field_tdr_date_value=${year}&page&_format=csv`;
+          const res = await fetch(url, { signal: AbortSignal.timeout(4500) });
+          if (res.ok) {
+            const txt = await res.text();
+            lines = txt.trim().split('\n');
+            if (lines.length > 1) ustYearCsvCache.set(year, lines);
+          }
+        }
+        if (lines && lines.length > 1) {
+          const hdr = lines[0].split(',').map(s => s.replace(/"/g, '').trim());
+          for (let i = 1; i < lines.length; i++) {
+            const cols = lines[i].split(',');
+            const parts = cols[0].split('/');
+            if (parts.length !== 3) continue;
+            const iso = `${parts[2]}-${parts[0].padStart(2, '0')}-${parts[1].padStart(2, '0')}`;
+            if (iso <= dateStr) {
+              const get = (name) => {
+                const idx = hdr.indexOf(name);
+                const val = idx >= 0 ? parseFloat(cols[idx]) : NaN;
+                return isNaN(val) ? null : val;
+              };
+              const m1 = get('1 Mo'), m2 = get('2 Mo'), m3 = get('3 Mo'), m6 = get('6 Mo');
+              const y1 = get('1 Yr'), y2 = get('2 Yr'), y3 = get('3 Yr'), y5 = get('5 Yr');
+              if (m1 != null && y1 != null) {
+                memoryCache.curves.set(`USD_RAW_${dateStr}`, { '1M': m1, '2M': m2 ?? m1, '3M': m3 ?? m1, '6M': m6 ?? y1, '1Y': y1, '2Y': y2 ?? y1, '3Y': y3 ?? y2 ?? y1, '5Y': y5 ?? y3 ?? y1 });
+              }
+              break;
+            }
+          }
+        }
+      } catch (e) {}
+    })());
+  }
+
+  // 3. ECB €STR ON
   if (!memoryCache.rates.has(`EUR_${dateStr}`)) {
-    try {
-      let url;
-      if (isTodayOrRecent) {
-        url = 'https://data-api.ecb.europa.eu/service/data/EST/B.EU000A2X2A25.WT?lastNObservations=1&format=jsondata';
-      } else {
-        const d = new Date(dateStr);
-        const startD = new Date(d.getTime() - 7 * 86400000).toISOString().split('T')[0];
-        url = `https://data-api.ecb.europa.eu/service/data/EST/B.EU000A2X2A25.WT?startPeriod=${startD}&endPeriod=${dateStr}&format=jsondata`;
-      }
-      const res = await fetch(url, { signal: AbortSignal.timeout(3000) });
-      if (res.ok) {
-        const json = await res.json();
-        const obs = json.dataSets?.[0]?.series?.['0:0:0']?.observations;
-        if (obs) {
-          const keys = Object.keys(obs).sort((a, b) => Number(a) - Number(b));
-          const latestVal = obs[keys[keys.length - 1]]?.[0];
-          if (latestVal != null) {
-            memoryCache.rates.set(`EUR_${dateStr}`, Number(latestVal));
+    tasks.push((async () => {
+      try {
+        const url = isTodayOrRecent
+          ? 'https://data-api.ecb.europa.eu/service/data/EST/B.EU000A2X2A25.WT?lastNObservations=1&format=jsondata'
+          : `https://data-api.ecb.europa.eu/service/data/EST/B.EU000A2X2A25.WT?startPeriod=${startD10}&endPeriod=${dateStr}&format=jsondata`;
+        const res = await fetch(url, { signal: AbortSignal.timeout(3500) });
+        if (res.ok) {
+          const json = await res.json();
+          const obs = json.dataSets?.[0]?.series?.['0:0:0']?.observations;
+          if (obs) {
+            const keys = Object.keys(obs).sort((a, b) => Number(a) - Number(b));
+            const latestVal = obs[keys[keys.length - 1]]?.[0];
+            if (latestVal != null) memoryCache.rates.set(`EUR_${dateStr}`, Number(latestVal));
           }
         }
-      }
-    } catch (e) {}
+      } catch (e) {}
+    })());
   }
 
-  // 3. SNB Official SARON (CHF)
-  if (!memoryCache.rates.has(`CHF_${dateStr}`)) {
-    try {
-      const targetD = new Date(dateStr);
-      const fromD = new Date(targetD.getTime() - 35 * 86400000).toISOString().split('T')[0];
-      const url = `https://data.snb.ch/api/cube/zirepo/data/json/en?fromDate=${fromD}&toDate=${dateStr}`;
-      const res = await fetch(url, { signal: AbortSignal.timeout(3500) });
-      if (res.ok) {
-        const json = await res.json();
-        const saronTs = json.timeseries?.find(t => t.metadata?.key === 'EPB@SNB.zirepo{H0}');
-        if (saronTs && Array.isArray(saronTs.values)) {
-          const valid = saronTs.values.filter(v => v.value != null && v.date <= dateStr);
-          if (valid.length > 0) {
-            memoryCache.rates.set(`CHF_${dateStr}`, Number(valid[valid.length - 1].value));
+  // 4. ECB Official Euro Area Full Yield Curve (3M, 6M, 1Y, 2Y, 3Y, 5Y)
+  if (!memoryCache.curves.has(`EUR_${dateStr}`)) {
+    tasks.push((async () => {
+      try {
+        const url = isTodayOrRecent
+          ? 'https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_3M+SR_6M+SR_1Y+SR_2Y+SR_3Y+SR_5Y?lastNObservations=1&format=jsondata'
+          : `https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_3M+SR_6M+SR_1Y+SR_2Y+SR_3Y+SR_5Y?startPeriod=${startD10}&endPeriod=${dateStr}&format=jsondata`;
+        const res = await fetch(url, { signal: AbortSignal.timeout(4000) });
+        if (res.ok) {
+          const json = await res.json();
+          const series = json.dataSets?.[0]?.series || {};
+          const dims = json.structure?.dimensions?.series || [];
+          const matDim = dims[dims.length - 1]?.values || [];
+          const yc = {};
+          for (const [k, v] of Object.entries(series)) {
+            const idx = Number(k.split(':').pop());
+            const id = matDim[idx]?.id?.replace('SR_', '');
+            const obs = v.observations || {};
+            const ok = Object.keys(obs).sort((a, b) => Number(a) - Number(b));
+            if (id && ok.length && obs[ok[ok.length - 1]]?.[0] != null) {
+              yc[id] = Number(obs[ok[ok.length - 1]][0]);
+            }
+          }
+          if (yc['3M'] != null && yc['1Y'] != null) {
+            memoryCache.curves.set(`EUR_RAW_${dateStr}`, yc);
           }
         }
-      }
-    } catch (e) {}
+      } catch (e) {}
+    })());
+  }
+
+  // 5. SNB Official SARON (CHF)
+  if (!memoryCache.rates.has(`CHF_${dateStr}`)) {
+    tasks.push((async () => {
+      try {
+        const fromD = new Date(dObj.getTime() - 35 * 86400000).toISOString().split('T')[0];
+        const url = `https://data.snb.ch/api/cube/zirepo/data/json/en?fromDate=${fromD}&toDate=${dateStr}`;
+        const res = await fetch(url, { signal: AbortSignal.timeout(3500) });
+        if (res.ok) {
+          const json = await res.json();
+          const saronTs = json.timeseries?.find(t => t.metadata?.key === 'EPB@SNB.zirepo{H0}');
+          if (saronTs && Array.isArray(saronTs.values)) {
+            const valid = saronTs.values.filter(v => v.value != null && v.date <= dateStr);
+            if (valid.length > 0) {
+              memoryCache.rates.set(`CHF_${dateStr}`, Number(valid[valid.length - 1].value));
+            }
+          }
+        }
+      } catch (e) {}
+    })());
+  }
+
+  await Promise.all(tasks);
+
+  // Combine USD SOFR ON + US Treasury Curve (Treasury-OIS spread anchored to SOFR)
+  const usdRaw = memoryCache.curves.get(`USD_RAW_${dateStr}`);
+  const usdOn = memoryCache.rates.get(`USD_${dateStr}`);
+  if (usdRaw) {
+    const anchorOn = usdOn != null ? usdOn : usdRaw['1M'];
+    const oisSpread = usdOn != null ? (usdOn - usdRaw['1M']) : 0;
+    memoryCache.curves.set(`USD_${dateStr}`, {
+      ON: anchorOn,
+      '1M': anchorOn,
+      '2M': usdRaw['2M'] + oisSpread,
+      '3M': usdRaw['3M'] + oisSpread,
+      '6M': usdRaw['6M'] + oisSpread,
+      '1Y': usdRaw['1Y'] + oisSpread,
+      '2Y': usdRaw['2Y'] + oisSpread,
+      '3Y': usdRaw['3Y'] + oisSpread,
+      '5Y': usdRaw['5Y'] + oisSpread
+    });
+  }
+
+  // Combine EUR €STR ON + ECB Yield Curve
+  const eurRaw = memoryCache.curves.get(`EUR_RAW_${dateStr}`);
+  const eurOn = memoryCache.rates.get(`EUR_${dateStr}`);
+  if (eurRaw) {
+    const anchorOn = eurOn != null ? eurOn : eurRaw['3M'];
+    const m1 = anchorOn + (eurRaw['3M'] - anchorOn) * 0.33;
+    memoryCache.curves.set(`EUR_${dateStr}`, {
+      ON: anchorOn,
+      '1M': m1,
+      '3M': eurRaw['3M'],
+      '6M': eurRaw['6M'] ?? eurRaw['3M'],
+      '1Y': eurRaw['1Y'],
+      '2Y': eurRaw['2Y'] ?? eurRaw['1Y'],
+      '3Y': eurRaw['3Y'] ?? eurRaw['2Y'] ?? eurRaw['1Y'],
+      '5Y': eurRaw['5Y'] ?? eurRaw['3Y'] ?? eurRaw['1Y']
+    });
   }
 
   return {
