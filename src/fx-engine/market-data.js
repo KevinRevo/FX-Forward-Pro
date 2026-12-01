@@ -50,7 +50,7 @@ const HISTORICAL_REGIMES = [
       CAD: { ON: 1.75, '1M': 1.75, '3M': 1.78, '6M': 1.80, '1Y': 1.75, '2Y': 1.65, '3Y': 1.65, '5Y': 1.70 },
       AUD: { ON: 0.75, '1M': 0.78, '3M': 0.85, '6M': 0.90, '1Y': 0.90, '2Y': 0.85, '3Y': 0.90, '5Y': 1.05 }
     },
-    basisBps: { EURUSD: -18, GBPUSD: -8, USDJPY: -35, USDCHF: -12, USDCAD: -4, AUDUSD: -6, EURGBP: 0 }
+    basisBps: { EURUSD: -18, GBPUSD: -8, USDJPY: -35, USDCHF: -12, USDCAD: -4, AUDUSD: -6, EURGBP: 0, EURCHF: 6 }
   },
   {
     date: '2020-04-15', // COVID Liquidity Crisis & Global Emergency Cuts
@@ -63,7 +63,7 @@ const HISTORICAL_REGIMES = [
       CAD: { ON: 0.25, '1M': 0.30, '3M': 0.40, '6M': 0.45, '1Y': 0.50, '2Y': 0.55, '3Y': 0.65, '5Y': 0.85 },
       AUD: { ON: 0.25, '1M': 0.25, '3M': 0.28, '6M': 0.32, '1Y': 0.38, '2Y': 0.45, '3Y': 0.55, '5Y': 0.75 }
     },
-    basisBps: { EURUSD: -38, GBPUSD: -20, USDJPY: -65, USDCHF: -25, USDCAD: -8, AUDUSD: -12, EURGBP: 0 }
+    basisBps: { EURUSD: -38, GBPUSD: -20, USDJPY: -65, USDCHF: -25, USDCAD: -8, AUDUSD: -12, EURGBP: 0, EURCHF: 13 }
   },
   {
     date: '2022-06-15', // Global Tightening Cycle Underway
@@ -76,7 +76,7 @@ const HISTORICAL_REGIMES = [
       CAD: { ON: 1.50, '1M': 1.65, '3M': 2.25, '6M': 2.90, '1Y': 3.30, '2Y': 3.45, '3Y': 3.45, '5Y': 3.35 },
       AUD: { ON: 0.85, '1M': 1.15, '3M': 1.75, '6M': 2.45, '1Y': 3.10, '2Y': 3.35, '3Y': 3.45, '5Y': 3.55 }
     },
-    basisBps: { EURUSD: -22, GBPUSD: -12, USDJPY: -45, USDCHF: -15, USDCAD: -5, AUDUSD: -7, EURGBP: 0 }
+    basisBps: { EURUSD: -22, GBPUSD: -12, USDJPY: -45, USDCHF: -15, USDCAD: -5, AUDUSD: -7, EURGBP: 0, EURCHF: 7 }
   },
   {
     date: '2023-10-15', // Global Peak Central Bank Rates
@@ -89,85 +89,85 @@ const HISTORICAL_REGIMES = [
       CAD: { ON: 5.00, '1M': 5.05, '3M': 5.15, '6M': 5.25, '1Y': 5.15, '2Y': 4.75, '3Y': 4.50, '5Y': 4.30 },
       AUD: { ON: 4.10, '1M': 4.15, '3M': 4.25, '6M': 4.40, '1Y': 4.45, '2Y': 4.35, '3Y': 4.30, '5Y': 4.40 }
     },
-    basisBps: { EURUSD: -25, GBPUSD: -14, USDJPY: -52, USDCHF: -18, USDCAD: -6, AUDUSD: -8, EURGBP: 0 }
+    basisBps: { EURUSD: -25, GBPUSD: -14, USDJPY: -52, USDCHF: -18, USDCAD: -6, AUDUSD: -8, EURGBP: 0, EURCHF: 7 }
   },
   {
-    date: '2024-09-15', // Global Easing Cycle (Fed, ECB, BoE Rate Cuts)
+    date: '2024-09-15', // Global Easing Cycle (Fed, ECB, BoE, SNB Rate Cuts)
     rates: {
       USD: { ON: 4.85, '1M': 4.82, '3M': 4.70, '6M': 4.50, '1Y': 4.15, '2Y': 3.85, '3Y': 3.75, '5Y': 3.70 },
       EUR: { ON: 3.50, '1M': 3.45, '3M': 3.35, '6M': 3.15, '1Y': 2.90, '2Y': 2.50, '3Y': 2.40, '5Y': 2.35 },
       GBP: { ON: 5.00, '1M': 4.95, '3M': 4.85, '6M': 4.65, '1Y': 4.40, '2Y': 4.05, '3Y': 3.95, '5Y': 3.90 },
       JPY: { ON: 0.23, '1M': 0.25, '3M': 0.28, '6M': 0.35, '1Y': 0.45, '2Y': 0.60, '3Y': 0.70, '5Y': 0.85 },
-      CHF: { ON: 1.20, '1M': 1.15, '3M': 1.10, '6M': 1.00, '1Y': 0.90, '2Y': 0.75, '3Y': 0.70, '5Y': 0.70 },
+      CHF: { ON: 0.96, '1M': 0.95, '3M': 0.90, '6M': 0.80, '1Y': 0.65, '2Y': 0.55, '3Y': 0.55, '5Y': 0.55 },
       CAD: { ON: 4.25, '1M': 4.15, '3M': 4.00, '6M': 3.75, '1Y': 3.50, '2Y': 3.20, '3Y': 3.15, '5Y': 3.15 },
       AUD: { ON: 4.35, '1M': 4.35, '3M': 4.35, '6M': 4.30, '1Y': 4.15, '2Y': 3.95, '3Y': 3.90, '5Y': 4.00 }
     },
-    basisBps: { EURUSD: -19, GBPUSD: -10, USDJPY: -42, USDCHF: -14, USDCAD: -5, AUDUSD: -7, EURGBP: 0 }
+    basisBps: { EURUSD: -19, GBPUSD: -10, USDJPY: -42, USDCHF: -14, USDCAD: -5, AUDUSD: -7, EURGBP: 0, EURCHF: 5 }
   },
   {
-    date: '2026-01-15', // Normalized Interbank Yield Curves
+    date: '2026-01-15', // Normalized Interbank Yield Curves (SNB SARON -0.074%)
     rates: {
       USD: { ON: 3.85, '1M': 3.80, '3M': 3.75, '6M': 3.70, '1Y': 3.65, '2Y': 3.70, '3Y': 3.75, '5Y': 3.85 },
       EUR: { ON: 2.50, '1M': 2.48, '3M': 2.45, '6M': 2.40, '1Y': 2.40, '2Y': 2.45, '3Y': 2.50, '5Y': 2.65 },
       GBP: { ON: 4.25, '1M': 4.20, '3M': 4.15, '6M': 4.05, '1Y': 3.95, '2Y': 4.00, '3Y': 4.05, '5Y': 4.15 },
       JPY: { ON: 0.50, '1M': 0.52, '3M': 0.55, '6M': 0.65, '1Y': 0.78, '2Y': 0.95, '3Y': 1.10, '5Y': 1.30 },
-      CHF: { ON: 0.75, '1M': 0.75, '3M': 0.75, '6M': 0.75, '1Y': 0.80, '2Y': 0.85, '3Y': 0.90, '5Y': 1.05 },
+      CHF: { ON: -0.074, '1M': -0.075, '3M': -0.075, '6M': -0.070, '1Y': -0.050, '2Y': 0.02, '3Y': 0.10, '5Y': 0.25 },
       CAD: { ON: 3.10, '1M': 3.10, '3M': 3.05, '6M': 3.00, '1Y': 3.00, '2Y': 3.10, '3Y': 3.20, '5Y': 3.35 },
       AUD: { ON: 3.85, '1M': 3.85, '3M': 3.80, '6M': 3.80, '1Y': 3.80, '2Y': 3.85, '3Y': 3.95, '5Y': 4.10 }
     },
-    basisBps: { EURUSD: -18, GBPUSD: -9, USDJPY: -38, USDCHF: -12, USDCAD: -4, AUDUSD: -6, EURGBP: 0 }
+    basisBps: { EURUSD: -18, GBPUSD: -9, USDJPY: -38, USDCHF: -12, USDCAD: -4, AUDUSD: -6, EURGBP: 0, EURCHF: 6 }
   },
   {
-    date: '2026-08-25', // Bloomberg Interbank Benchmark Calibration (25 Aug 2026)
+    date: '2026-08-25', // Bloomberg Interbank Benchmark Calibration (25 Aug 2026, SNB SARON -0.060%)
     rates: {
       USD: { ON: 3.85, '1M': 3.80, '3M': 3.75, '6M': 3.70, '1Y': 3.65, '2Y': 3.70, '3Y': 3.75, '5Y': 3.85 },
       EUR: { ON: 2.50, '1M': 2.48, '3M': 2.45, '6M': 2.40, '1Y': 2.40, '2Y': 2.45, '3Y': 2.50, '5Y': 2.65 },
       GBP: { ON: 4.25, '1M': 4.20, '3M': 4.15, '6M': 4.05, '1Y': 3.95, '2Y': 4.00, '3Y': 4.05, '5Y': 4.15 },
       JPY: { ON: 0.50, '1M': 0.52, '3M': 0.55, '6M': 0.65, '1Y': 0.78, '2Y': 0.95, '3Y': 1.10, '5Y': 1.30 },
-      CHF: { ON: 0.75, '1M': 0.75, '3M': 0.75, '6M': 0.75, '1Y': 0.80, '2Y': 0.85, '3Y': 0.90, '5Y': 1.05 },
+      CHF: { ON: -0.060, '1M': -0.060, '3M': -0.060, '6M': -0.055, '1Y': -0.040, '2Y': 0.03, '3Y': 0.12, '5Y': 0.28 },
       CAD: { ON: 3.10, '1M': 3.10, '3M': 3.05, '6M': 3.00, '1Y': 3.00, '2Y': 3.10, '3Y': 3.20, '5Y': 3.35 },
       AUD: { ON: 3.85, '1M': 3.85, '3M': 3.80, '6M': 3.80, '1Y': 3.80, '2Y': 3.85, '3Y': 3.95, '5Y': 4.10 }
     },
-    basisBps: { EURUSD: -19, GBPUSD: -9, USDJPY: -38, USDCHF: -12, USDCAD: -4, AUDUSD: -6, EURGBP: 0 }
+    basisBps: { EURUSD: -19, GBPUSD: -9, USDJPY: -38, USDCHF: -12, USDCAD: -4, AUDUSD: -6, EURGBP: 0, EURCHF: 7 }
   },
   {
-    date: '2026-10-28', // Active Live Market Benchmark
+    date: '2026-10-28', // Active Live Market Benchmark (SNB SARON -0.057%)
     rates: {
       USD: { ON: 3.85, '1M': 3.80, '3M': 3.75, '6M': 3.70, '1Y': 3.65, '2Y': 3.70, '3Y': 3.75, '5Y': 3.85 },
       EUR: { ON: 2.50, '1M': 2.48, '3M': 2.45, '6M': 2.40, '1Y': 2.40, '2Y': 2.45, '3Y': 2.50, '5Y': 2.65 },
       GBP: { ON: 4.25, '1M': 4.20, '3M': 4.15, '6M': 4.05, '1Y': 3.95, '2Y': 4.00, '3Y': 4.05, '5Y': 4.15 },
       JPY: { ON: 0.50, '1M': 0.52, '3M': 0.55, '6M': 0.65, '1Y': 0.78, '2Y': 0.95, '3Y': 1.10, '5Y': 1.30 },
-      CHF: { ON: 0.75, '1M': 0.75, '3M': 0.75, '6M': 0.75, '1Y': 0.80, '2Y': 0.85, '3Y': 0.90, '5Y': 1.05 },
+      CHF: { ON: -0.057, '1M': -0.057, '3M': -0.055, '6M': -0.050, '1Y': -0.035, '2Y': 0.04, '3Y': 0.12, '5Y': 0.28 },
       CAD: { ON: 3.10, '1M': 3.10, '3M': 3.05, '6M': 3.00, '1Y': 3.00, '2Y': 3.10, '3Y': 3.20, '5Y': 3.35 },
       AUD: { ON: 3.85, '1M': 3.85, '3M': 3.80, '6M': 3.80, '1Y': 3.80, '2Y': 3.85, '3Y': 3.95, '5Y': 4.10 }
     },
-    basisBps: { EURUSD: -15, GBPUSD: -8, USDJPY: -35, USDCHF: -10, USDCAD: -4, AUDUSD: -5, EURGBP: 0 }
+    basisBps: { EURUSD: -15, GBPUSD: -8, USDJPY: -35, USDCHF: -10, USDCAD: -4, AUDUSD: -5, EURGBP: 0, EURCHF: 5 }
   },
   {
-    date: '2026-11-19', // Real NY Fed SOFR 3.91% & ECB ESTR 2.441%
+    date: '2026-11-19', // Real NY Fed SOFR 3.91%, ECB ESTR 2.441% & SNB SARON -0.037%
     rates: {
       USD: { ON: 3.91, '1M': 3.91, '3M': 3.92, '6M': 3.93, '1Y': 3.94, '2Y': 3.88, '3Y': 3.85, '5Y': 3.90 },
       EUR: { ON: 2.441, '1M': 2.44, '3M': 2.44, '6M': 2.43, '1Y': 2.43, '2Y': 2.45, '3Y': 2.50, '5Y': 2.62 },
       GBP: { ON: 4.25, '1M': 4.20, '3M': 4.15, '6M': 4.05, '1Y': 3.95, '2Y': 4.00, '3Y': 4.05, '5Y': 4.15 },
       JPY: { ON: 0.50, '1M': 0.52, '3M': 0.55, '6M': 0.65, '1Y': 0.78, '2Y': 0.95, '3Y': 1.10, '5Y': 1.30 },
-      CHF: { ON: 0.75, '1M': 0.75, '3M': 0.75, '6M': 0.75, '1Y': 0.80, '2Y': 0.85, '3Y': 0.90, '5Y': 1.05 },
+      CHF: { ON: -0.037, '1M': -0.048, '3M': -0.047, '6M': -0.045, '1Y': -0.030, '2Y': 0.04, '3Y': 0.12, '5Y': 0.28 },
       CAD: { ON: 3.10, '1M': 3.10, '3M': 3.05, '6M': 3.00, '1Y': 3.00, '2Y': 3.10, '3Y': 3.20, '5Y': 3.35 },
       AUD: { ON: 3.85, '1M': 3.85, '3M': 3.80, '6M': 3.80, '1Y': 3.80, '2Y': 3.85, '3Y': 3.95, '5Y': 4.10 }
     },
-    basisBps: { EURUSD: -15, GBPUSD: -8, USDJPY: -35, USDCHF: -10, USDCAD: -4, AUDUSD: -5, EURGBP: 0 }
+    basisBps: { EURUSD: -15, GBPUSD: -8, USDJPY: -35, USDCHF: -10, USDCAD: -4, AUDUSD: -5, EURGBP: 0, EURCHF: 5 }
   },
   {
-    date: '2026-11-26', // Active Live Market Benchmark (NY Fed SOFR 3.94%, ECB ESTR 2.444%)
+    date: '2026-11-26', // Active Live Market Benchmark (NY Fed SOFR 3.94%, ECB ESTR 2.444%, SNB SARON -0.037%)
     rates: {
       USD: { ON: 3.94, '1M': 3.94, '3M': 3.94, '6M': 3.94, '1Y': 3.94, '2Y': 3.90, '3Y': 3.88, '5Y': 3.92 },
       EUR: { ON: 2.444, '1M': 2.444, '3M': 2.442, '6M': 2.44, '1Y': 2.44, '2Y': 2.46, '3Y': 2.52, '5Y': 2.65 },
       GBP: { ON: 4.25, '1M': 4.20, '3M': 4.15, '6M': 4.05, '1Y': 3.95, '2Y': 4.00, '3Y': 4.05, '5Y': 4.15 },
       JPY: { ON: 0.50, '1M': 0.52, '3M': 0.55, '6M': 0.65, '1Y': 0.78, '2Y': 0.95, '3Y': 1.10, '5Y': 1.30 },
-      CHF: { ON: 0.75, '1M': 0.75, '3M': 0.75, '6M': 0.75, '1Y': 0.80, '2Y': 0.85, '3Y': 0.90, '5Y': 1.05 },
+      CHF: { ON: -0.037, '1M': -0.048, '3M': -0.047, '6M': -0.045, '1Y': -0.030, '2Y': 0.04, '3Y': 0.12, '5Y': 0.28 },
       CAD: { ON: 3.10, '1M': 3.10, '3M': 3.05, '6M': 3.00, '1Y': 3.00, '2Y': 3.10, '3Y': 3.20, '5Y': 3.35 },
       AUD: { ON: 3.85, '1M': 3.85, '3M': 3.80, '6M': 3.80, '1Y': 3.80, '2Y': 3.85, '3Y': 3.95, '5Y': 4.10 }
     },
-    basisBps: { EURUSD: -15, GBPUSD: -8, USDJPY: -35, USDCHF: -10, USDCAD: -4, AUDUSD: -5, EURGBP: 0 }
+    basisBps: { EURUSD: -15, GBPUSD: -8, USDJPY: -35, USDCHF: -10, USDCAD: -4, AUDUSD: -5, EURGBP: 0, EURCHF: 5 }
   }
 ];
 
@@ -266,6 +266,26 @@ const BASELINE_SPOTS = {
     { date: '2023-10-15', rate: 157.50 },
     { date: '2024-09-15', rate: 156.10 },
     { date: '2026-10-28', rate: 175.90 }
+  ],
+  EURCHF: [
+    { date: '2019-10-15', rate: 1.0977 },
+    { date: '2020-04-15', rate: 1.0534 },
+    { date: '2023-10-15', rate: 0.9546 },
+    { date: '2024-09-15', rate: 0.9387 },
+    { date: '2026-08-25', rate: 0.9361 },
+    { date: '2026-10-28', rate: 0.9247 },
+    { date: '2026-11-19', rate: 0.9262 },
+    { date: '2026-11-26', rate: 0.9153 }
+  ],
+  CHFEUR: [
+    { date: '2019-10-15', rate: 0.91100 },
+    { date: '2020-04-15', rate: 0.94931 },
+    { date: '2023-10-15', rate: 1.04756 },
+    { date: '2024-09-15', rate: 1.06530 },
+    { date: '2026-08-25', rate: 1.06826 },
+    { date: '2026-10-28', rate: 1.08143 },
+    { date: '2026-11-19', rate: 1.07968 },
+    { date: '2026-11-26', rate: 1.09254 }
   ]
 };
 
@@ -686,9 +706,30 @@ async function fetchLiveBenchmarkRates(dateStr) {
     } catch (e) {}
   }
 
+  // 3. SNB Official SARON (CHF)
+  if (!memoryCache.rates.has(`CHF_${dateStr}`)) {
+    try {
+      const targetD = new Date(dateStr);
+      const fromD = new Date(targetD.getTime() - 35 * 86400000).toISOString().split('T')[0];
+      const url = `https://data.snb.ch/api/cube/zirepo/data/json/en?fromDate=${fromD}&toDate=${dateStr}`;
+      const res = await fetch(url, { signal: AbortSignal.timeout(3500) });
+      if (res.ok) {
+        const json = await res.json();
+        const saronTs = json.timeseries?.find(t => t.metadata?.key === 'EPB@SNB.zirepo{H0}');
+        if (saronTs && Array.isArray(saronTs.values)) {
+          const valid = saronTs.values.filter(v => v.value != null && v.date <= dateStr);
+          if (valid.length > 0) {
+            memoryCache.rates.set(`CHF_${dateStr}`, Number(valid[valid.length - 1].value));
+          }
+        }
+      }
+    } catch (e) {}
+  }
+
   return {
     USD: memoryCache.rates.get(`USD_${dateStr}`) ?? null,
-    EUR: memoryCache.rates.get(`EUR_${dateStr}`) ?? null
+    EUR: memoryCache.rates.get(`EUR_${dateStr}`) ?? null,
+    CHF: memoryCache.rates.get(`CHF_${dateStr}`) ?? null
   };
 }
 
