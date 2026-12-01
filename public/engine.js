@@ -13,125 +13,129 @@ const CIP_CLIENT = (() => {
     USD: { code: 'USD', name: 'US Dollar', dayCount: 360, benchmarkRate: 'SOFR', symbol: '$' },
     EUR: { code: 'EUR', name: 'Euro', dayCount: 360, benchmarkRate: '€STR', symbol: '€' },
     GBP: { code: 'GBP', name: 'British Pound', dayCount: 365, benchmarkRate: 'SONIA', symbol: '£' },
-    JPY: { code: 'JPY', name: 'Japanese Yen', dayCount: 360, benchmarkRate: 'TONAR', symbol: '¥' },
     CHF: { code: 'CHF', name: 'Swiss Franc', dayCount: 360, benchmarkRate: 'SARON', symbol: 'CHF' },
+    JPY: { code: 'JPY', name: 'Japanese Yen', dayCount: 360, benchmarkRate: 'TONAR', symbol: '¥' },
     CAD: { code: 'CAD', name: 'Canadian Dollar', dayCount: 365, benchmarkRate: 'CORRA', symbol: 'C$' },
     AUD: { code: 'AUD', name: 'Australian Dollar', dayCount: 365, benchmarkRate: 'AONIA', symbol: 'A$' },
-    NZD: { code: 'NZD', name: 'New Zealand Dollar', dayCount: 365, benchmarkRate: 'NZIONA', symbol: 'NZ$' }
+    NZD: { code: 'NZD', name: 'New Zealand Dollar', dayCount: 365, benchmarkRate: 'NZIONA', symbol: 'NZ$' },
+    SEK: { code: 'SEK', name: 'Swedish Krona', dayCount: 360, benchmarkRate: 'SWESTR', symbol: 'kr' },
+    NOK: { code: 'NOK', name: 'Norwegian Krone', dayCount: 360, benchmarkRate: 'NOWA', symbol: 'kr' },
+    DKK: { code: 'DKK', name: 'Danish Krone', dayCount: 360, benchmarkRate: 'DESTR', symbol: 'kr' },
+    PLN: { code: 'PLN', name: 'Polish Zloty', dayCount: 365, benchmarkRate: 'WIBOR/POLSTR', symbol: 'zł' },
+    CZK: { code: 'CZK', name: 'Czech Koruna', dayCount: 360, benchmarkRate: 'PRIBOR/CZEONIA', symbol: 'Kč' },
+    HUF: { code: 'HUF', name: 'Hungarian Forint', dayCount: 360, benchmarkRate: 'BUBOR/HUFONIA', symbol: 'Ft' },
+    RON: { code: 'RON', name: 'Romanian Leu', dayCount: 360, benchmarkRate: 'ROBOR', symbol: 'lei' },
+    AED: { code: 'AED', name: 'UAE Dirham', dayCount: 360, benchmarkRate: 'EIBOR', symbol: 'AED' }
   };
 
-  const PAIRS = {
-    EURUSD: {
-      symbol: 'EURUSD', lhs: 'EUR', rhs: 'USD', base: 'EUR', quote: 'USD', name: 'EUR:USD',
-      label: 'EUR:USD (LHS: EUR | RHS: USD)', spotLag: 2, pipSize: 0.0001, quoteDecimals: 5, pipDecimals: 1,
-      typicalSpreadPips: { ON: 0.1, TN: 0.1, SN: 0.1, '1W': 0.15, '2W': 0.2, '1M': 0.3, '2M': 0.4, '3M': 0.5, '6M': 0.8, '9M': 1.0, '1Y': 1.2, '2Y': 2.0, '3Y': 3.0, '5Y': 5.0 }
-    },
-    EURGBP: {
-      symbol: 'EURGBP', lhs: 'EUR', rhs: 'GBP', base: 'EUR', quote: 'GBP', name: 'EUR:GBP',
-      label: 'EUR:GBP (LHS: EUR | RHS: GBP)', spotLag: 2, pipSize: 0.0001, quoteDecimals: 6, pipDecimals: 2,
-      typicalSpreadPips: { ON: 0.1, TN: 0.1, SN: 0.1, '1W': 0.12, '2W': 0.15, '1M': 0.2, '2M': 0.3, '3M': 0.4, '6M': 0.6, '9M': 0.8, '1Y': 1.0, '2Y': 1.5, '3Y': 2.5, '5Y': 4.0 }
-    },
-    GBPUSD: {
-      symbol: 'GBPUSD', lhs: 'GBP', rhs: 'USD', base: 'GBP', quote: 'USD', name: 'GBP:USD',
-      label: 'GBP:USD (LHS: GBP | RHS: USD)', spotLag: 2, pipSize: 0.0001, quoteDecimals: 5, pipDecimals: 1,
-      typicalSpreadPips: { ON: 0.15, TN: 0.15, SN: 0.15, '1W': 0.2, '2W': 0.3, '1M': 0.4, '2M': 0.6, '3M': 0.7, '6M': 1.1, '9M': 1.4, '1Y': 1.8, '2Y': 2.5, '3Y': 4.0, '5Y': 6.0 }
-    },
-    USDJPY: {
-      symbol: 'USDJPY', lhs: 'USD', rhs: 'JPY', base: 'USD', quote: 'JPY', name: 'USD:JPY',
-      label: 'USD:JPY (LHS: USD | RHS: JPY)', spotLag: 2, pipSize: 0.01, quoteDecimals: 3, pipDecimals: 1,
-      typicalSpreadPips: { ON: 0.1, TN: 0.1, SN: 0.1, '1W': 0.15, '2W': 0.2, '1M': 0.3, '2M': 0.4, '3M': 0.5, '6M': 0.9, '9M': 1.2, '1Y': 1.5, '2Y': 2.5, '3Y': 3.5, '5Y': 6.0 }
-    },
-    USDCHF: {
-      symbol: 'USDCHF', lhs: 'USD', rhs: 'CHF', base: 'USD', quote: 'CHF', name: 'USD:CHF',
-      label: 'USD:CHF (LHS: USD | RHS: CHF)', spotLag: 2, pipSize: 0.0001, quoteDecimals: 5, pipDecimals: 1,
-      typicalSpreadPips: { ON: 0.15, TN: 0.15, SN: 0.15, '1W': 0.2, '2W': 0.3, '1M': 0.4, '2M': 0.6, '3M': 0.7, '6M': 1.2, '9M': 1.5, '1Y': 2.0, '2Y': 3.0, '3Y': 4.5, '5Y': 7.0 }
-    },
-    USDCAD: {
-      symbol: 'USDCAD', lhs: 'USD', rhs: 'CAD', base: 'USD', quote: 'CAD', name: 'USD:CAD',
-      label: 'USD:CAD (LHS: USD | RHS: CAD)', spotLag: 1, pipSize: 0.0001, quoteDecimals: 5, pipDecimals: 1,
-      typicalSpreadPips: { ON: 0.15, TN: 0.15, SN: 0.15, '1W': 0.2, '2W': 0.3, '1M': 0.4, '2M': 0.6, '3M': 0.8, '6M': 1.2, '9M': 1.5, '1Y': 2.0, '2Y': 3.2, '3Y': 4.5, '5Y': 7.0 }
-    },
-    AUDUSD: {
-      symbol: 'AUDUSD', lhs: 'AUD', rhs: 'USD', base: 'AUD', quote: 'USD', name: 'AUD:USD',
-      label: 'AUD:USD (LHS: AUD | RHS: USD)', spotLag: 2, pipSize: 0.0001, quoteDecimals: 5, pipDecimals: 1,
-      typicalSpreadPips: { ON: 0.15, TN: 0.15, SN: 0.15, '1W': 0.2, '2W': 0.3, '1M': 0.4, '2M': 0.6, '3M': 0.8, '6M': 1.2, '9M': 1.5, '1Y': 2.0, '2Y': 3.0, '3Y': 4.5, '5Y': 7.0 }
-    },
-    NZDUSD: {
-      symbol: 'NZDUSD', lhs: 'NZD', rhs: 'USD', base: 'NZD', quote: 'USD', name: 'NZD:USD',
-      label: 'NZD:USD (LHS: NZD | RHS: USD)', spotLag: 2, pipSize: 0.0001, quoteDecimals: 5, pipDecimals: 1,
-      typicalSpreadPips: { ON: 0.2, TN: 0.2, SN: 0.2, '1W': 0.3, '2W': 0.4, '1M': 0.6, '2M': 0.8, '3M': 1.0, '6M': 1.5, '9M': 2.0, '1Y': 2.5, '2Y': 4.0, '3Y': 5.5, '5Y': 8.0 }
-    },
-    EURJPY: {
-      symbol: 'EURJPY', lhs: 'EUR', rhs: 'JPY', base: 'EUR', quote: 'JPY', name: 'EUR:JPY',
-      label: 'EUR:JPY (LHS: EUR | RHS: JPY)', spotLag: 2, pipSize: 0.01, quoteDecimals: 3, pipDecimals: 1,
-      typicalSpreadPips: { ON: 0.15, TN: 0.15, SN: 0.15, '1W': 0.25, '2W': 0.35, '1M': 0.5, '2M': 0.7, '3M': 0.9, '6M': 1.4, '9M': 1.8, '1Y': 2.3, '2Y': 3.8, '3Y': 5.2, '5Y': 8.0 }
-    },
-    EURCHF: {
-      symbol: 'EURCHF', lhs: 'EUR', rhs: 'CHF', base: 'EUR', quote: 'CHF', name: 'EUR:CHF',
-      label: 'EUR:CHF (LHS: EUR | RHS: CHF)', spotLag: 2, pipSize: 0.0001, quoteDecimals: 5, pipDecimals: 1,
-      typicalSpreadPips: { ON: 0.15, TN: 0.15, SN: 0.15, '1W': 0.25, '2W': 0.35, '1M': 0.45, '2M': 0.65, '3M': 0.8, '6M': 1.3, '9M': 1.7, '1Y': 2.2, '2Y': 3.5, '3Y': 5.0, '5Y': 7.5 }
-    },
-    USDEUR: {
-      symbol: 'USDEUR', lhs: 'USD', rhs: 'EUR', base: 'USD', quote: 'EUR', name: 'USD:EUR',
-      label: 'USD:EUR (LHS: USD | RHS: EUR)', spotLag: 2, pipSize: 0.0001, quoteDecimals: 5, pipDecimals: 1,
-      isInverted: true, underlyingPair: 'EURUSD',
-      typicalSpreadPips: { ON: 0.1, TN: 0.1, SN: 0.1, '1W': 0.15, '2W': 0.2, '1M': 0.3, '2M': 0.4, '3M': 0.5, '6M': 0.8, '9M': 1.0, '1Y': 1.2, '2Y': 2.0, '3Y': 3.0, '5Y': 5.0 }
-    },
-    GBPEUR: {
-      symbol: 'GBPEUR', lhs: 'GBP', rhs: 'EUR', base: 'GBP', quote: 'EUR', name: 'GBP:EUR',
-      label: 'GBP:EUR (LHS: GBP | RHS: EUR)', spotLag: 2, pipSize: 0.0001, quoteDecimals: 6, pipDecimals: 2,
-      isInverted: true, underlyingPair: 'EURGBP',
-      typicalSpreadPips: { '1M': 0.2 }
-    },
-    USDGBP: {
-      symbol: 'USDGBP', lhs: 'USD', rhs: 'GBP', base: 'USD', quote: 'GBP', name: 'USD:GBP',
-      label: 'USD:GBP (LHS: USD | RHS: GBP)', spotLag: 2, pipSize: 0.0001, quoteDecimals: 5, pipDecimals: 1,
-      isInverted: true, underlyingPair: 'GBPUSD',
-      typicalSpreadPips: { '1M': 0.4 }
-    },
-    JPYUSD: {
-      symbol: 'JPYUSD', lhs: 'JPY', rhs: 'USD', base: 'JPY', quote: 'USD', name: 'JPY:USD',
-      label: 'JPY:USD (LHS: JPY | RHS: USD)', spotLag: 2, pipSize: 0.000001, quoteDecimals: 6, pipDecimals: 2,
-      isInverted: true, underlyingPair: 'USDJPY',
-      typicalSpreadPips: { '1M': 0.3 }
-    },
-    CHFUSD: {
-      symbol: 'CHFUSD', lhs: 'CHF', rhs: 'USD', base: 'CHF', quote: 'USD', name: 'CHF:USD',
-      label: 'CHF:USD (LHS: CHF | RHS: USD)', spotLag: 2, pipSize: 0.0001, quoteDecimals: 5, pipDecimals: 1,
-      isInverted: true, underlyingPair: 'USDCHF',
-      typicalSpreadPips: { '1M': 0.4 }
-    },
-    CADUSD: {
-      symbol: 'CADUSD', lhs: 'CAD', rhs: 'USD', base: 'CAD', quote: 'USD', name: 'CAD:USD',
-      label: 'CAD:USD (LHS: CAD | RHS: USD)', spotLag: 1, pipSize: 0.0001, quoteDecimals: 5, pipDecimals: 1,
-      isInverted: true, underlyingPair: 'USDCAD',
-      typicalSpreadPips: { '1M': 0.4 }
-    },
-    USDAUD: {
-      symbol: 'USDAUD', lhs: 'USD', rhs: 'AUD', base: 'USD', quote: 'AUD', name: 'USD:AUD',
-      label: 'USD:AUD (LHS: USD | RHS: AUD)', spotLag: 2, pipSize: 0.0001, quoteDecimals: 5, pipDecimals: 1,
-      isInverted: true, underlyingPair: 'AUDUSD',
-      typicalSpreadPips: { '1M': 0.4 }
-    },
-    USDNZD: {
-      symbol: 'USDNZD', lhs: 'USD', rhs: 'NZD', base: 'USD', quote: 'NZD', name: 'USD:NZD',
-      label: 'USD:NZD (LHS: USD | RHS: NZD)', spotLag: 2, pipSize: 0.0001, quoteDecimals: 5, pipDecimals: 1,
-      isInverted: true, underlyingPair: 'NZDUSD',
-      typicalSpreadPips: { '1M': 0.6 }
-    },
-    JPYEUR: {
-      symbol: 'JPYEUR', lhs: 'JPY', rhs: 'EUR', base: 'JPY', quote: 'EUR', name: 'JPY:EUR',
-      label: 'JPY:EUR (LHS: JPY | RHS: EUR)', spotLag: 2, pipSize: 0.000001, quoteDecimals: 6, pipDecimals: 2,
-      isInverted: true, underlyingPair: 'EURJPY',
-      typicalSpreadPips: { '1M': 0.5 }
-    },
-    CHFEUR: {
-      symbol: 'CHFEUR', lhs: 'CHF', rhs: 'EUR', base: 'CHF', quote: 'EUR', name: 'CHF:EUR',
-      label: 'CHF:EUR (LHS: CHF | RHS: EUR)', spotLag: 2, pipSize: 0.0001, quoteDecimals: 5, pipDecimals: 1,
-      isInverted: true, underlyingPair: 'EURCHF',
-      typicalSpreadPips: { ON: 0.15, TN: 0.15, SN: 0.15, '1W': 0.25, '2W': 0.35, '1M': 0.45, '2M': 0.65, '3M': 0.8, '6M': 1.3, '9M': 1.7, '1Y': 2.2, '2Y': 3.5, '3Y': 5.0, '5Y': 7.5 }
+  function getQuoteConfig(base, quote) {
+    if (quote === 'JPY' || quote === 'HUF') return { pipSize: 0.01, quoteDecimals: 3, pipDecimals: 1 };
+    if (base === 'JPY' || base === 'HUF') return { pipSize: 0.000001, quoteDecimals: 6, pipDecimals: 2 };
+    if (quote === 'SEK' || quote === 'NOK' || quote === 'CZK') return { pipSize: 0.001, quoteDecimals: 4, pipDecimals: 1 };
+    if ((base === 'EUR' && quote === 'GBP') || (base === 'GBP' && quote === 'EUR')) return { pipSize: 0.0001, quoteDecimals: 6, pipDecimals: 2 };
+    return { pipSize: 0.0001, quoteDecimals: 5, pipDecimals: 1 };
+  }
+
+  function getDefaultSpreads(base, quote) {
+    const sym = `${base}${quote}`;
+    if (sym === 'EURUSD' || sym === 'USDEUR') {
+      return { ON: 0.1, TN: 0.1, SN: 0.1, '1W': 0.15, '2W': 0.2, '1M': 0.3, '2M': 0.4, '3M': 0.5, '6M': 0.8, '9M': 1.0, '1Y': 1.2, '2Y': 2.0, '3Y': 3.0, '5Y': 5.0 };
     }
-  };
+    if (sym === 'EURGBP' || sym === 'GBPEUR') {
+      return { ON: 0.1, TN: 0.1, SN: 0.1, '1W': 0.12, '2W': 0.15, '1M': 0.2, '2M': 0.3, '3M': 0.4, '6M': 0.6, '9M': 0.8, '1Y': 1.0, '2Y': 1.5, '3Y': 2.5, '5Y': 4.0 };
+    }
+    if (sym === 'GBPUSD' || sym === 'USDGBP') {
+      return { ON: 0.15, TN: 0.15, SN: 0.15, '1W': 0.2, '2W': 0.3, '1M': 0.4, '2M': 0.6, '3M': 0.7, '6M': 1.1, '9M': 1.4, '1Y': 1.8, '2Y': 2.5, '3Y': 4.0, '5Y': 6.0 };
+    }
+    if (sym === 'USDJPY' || sym === 'JPYUSD') {
+      return { ON: 0.1, TN: 0.1, SN: 0.1, '1W': 0.15, '2W': 0.2, '1M': 0.3, '2M': 0.4, '3M': 0.5, '6M': 0.9, '9M': 1.2, '1Y': 1.5, '2Y': 2.5, '3Y': 3.5, '5Y': 6.0 };
+    }
+    if (sym === 'USDCHF' || sym === 'CHFUSD') {
+      return { ON: 0.15, TN: 0.15, SN: 0.15, '1W': 0.2, '2W': 0.3, '1M': 0.4, '2M': 0.6, '3M': 0.7, '6M': 1.2, '9M': 1.5, '1Y': 2.0, '2Y': 3.0, '3Y': 4.5, '5Y': 7.0 };
+    }
+    if (sym === 'EURCHF' || sym === 'CHFEUR') {
+      return { ON: 0.15, TN: 0.15, SN: 0.15, '1W': 0.25, '2W': 0.35, '1M': 0.45, '2M': 0.65, '3M': 0.8, '6M': 1.3, '9M': 1.7, '1Y': 2.2, '2Y': 3.5, '3Y': 5.0, '5Y': 7.5 };
+    }
+    if (['HUF', 'RON', 'PLN', 'CZK', 'AED'].includes(quote) || ['HUF', 'RON', 'PLN', 'CZK', 'AED'].includes(base)) {
+      return { ON: 0.3, TN: 0.3, SN: 0.3, '1W': 0.5, '2W': 0.7, '1M': 1.0, '2M': 1.4, '3M': 1.8, '6M': 2.8, '9M': 3.8, '1Y': 5.0, '2Y': 8.0, '3Y': 12.0, '5Y': 18.0 };
+    }
+    return { ON: 0.15, TN: 0.15, SN: 0.15, '1W': 0.25, '2W': 0.35, '1M': 0.5, '2M': 0.7, '3M': 0.9, '6M': 1.4, '9M': 1.8, '1Y': 2.3, '2Y': 3.8, '3Y': 5.2, '5Y': 8.0 };
+  }
+
+  const CANONICAL_PAIR_SPECS = [
+    // EUR PAIRS
+    { base: 'EUR', quote: 'USD', group: 'EUR' },
+    { base: 'EUR', quote: 'GBP', group: 'EUR' },
+    { base: 'EUR', quote: 'CHF', group: 'EUR' },
+    { base: 'EUR', quote: 'JPY', group: 'EUR' },
+    { base: 'EUR', quote: 'CAD', group: 'EUR' },
+    { base: 'EUR', quote: 'AUD', group: 'EUR' },
+    { base: 'EUR', quote: 'NZD', group: 'EUR' },
+    { base: 'EUR', quote: 'SEK', group: 'EUR' },
+    { base: 'EUR', quote: 'NOK', group: 'EUR' },
+    { base: 'EUR', quote: 'DKK', group: 'EUR' },
+    { base: 'EUR', quote: 'PLN', group: 'EUR' },
+    { base: 'EUR', quote: 'CZK', group: 'EUR' },
+    { base: 'EUR', quote: 'HUF', group: 'EUR' },
+    { base: 'EUR', quote: 'RON', group: 'EUR' },
+    { base: 'EUR', quote: 'AED', group: 'EUR' },
+    // GBP PAIRS
+    { base: 'GBP', quote: 'USD', group: 'GBP' },
+    { base: 'GBP', quote: 'CHF', group: 'GBP' },
+    { base: 'GBP', quote: 'JPY', group: 'GBP' },
+    { base: 'GBP', quote: 'CAD', group: 'GBP' },
+    { base: 'GBP', quote: 'AUD', group: 'GBP' },
+    { base: 'GBP', quote: 'NZD', group: 'GBP' },
+    { base: 'GBP', quote: 'SEK', group: 'GBP' },
+    { base: 'GBP', quote: 'NOK', group: 'GBP' },
+    { base: 'GBP', quote: 'DKK', group: 'GBP' },
+    { base: 'GBP', quote: 'PLN', group: 'GBP' },
+    { base: 'GBP', quote: 'CZK', group: 'GBP' },
+    { base: 'GBP', quote: 'HUF', group: 'GBP' },
+    { base: 'GBP', quote: 'RON', group: 'GBP' },
+    { base: 'GBP', quote: 'AED', group: 'GBP' },
+    // USD PAIRS
+    { base: 'USD', quote: 'CHF', group: 'USD' },
+    { base: 'USD', quote: 'JPY', group: 'USD' },
+    { base: 'USD', quote: 'CAD', group: 'USD', spotLag: 1 },
+    { base: 'AUD', quote: 'USD', group: 'USD' },
+    { base: 'NZD', quote: 'USD', group: 'USD' },
+    { base: 'USD', quote: 'SEK', group: 'USD' },
+    { base: 'USD', quote: 'NOK', group: 'USD' },
+    { base: 'USD', quote: 'DKK', group: 'USD' },
+    { base: 'USD', quote: 'PLN', group: 'USD' },
+    { base: 'USD', quote: 'CZK', group: 'USD' },
+    { base: 'USD', quote: 'HUF', group: 'USD' },
+    { base: 'USD', quote: 'RON', group: 'USD' },
+    { base: 'USD', quote: 'AED', group: 'USD' }
+  ];
+
+  const PAIRS = {};
+  for (const spec of CANONICAL_PAIR_SPECS) {
+    const sym = `${spec.base}${spec.quote}`;
+    const qc = getQuoteConfig(spec.base, spec.quote);
+    PAIRS[sym] = {
+      symbol: sym, lhs: spec.base, rhs: spec.quote, base: spec.base, quote: spec.quote,
+      name: `${spec.base}/${spec.quote}`, group: spec.group,
+      label: `${spec.base}/${spec.quote} (LHS: ${spec.base} | RHS: ${spec.quote})`,
+      spotLag: spec.spotLag || 2, pipSize: qc.pipSize, quoteDecimals: qc.quoteDecimals, pipDecimals: qc.pipDecimals,
+      isInverted: false, typicalSpreadPips: getDefaultSpreads(spec.base, spec.quote)
+    };
+  }
+  for (const spec of CANONICAL_PAIR_SPECS) {
+    const underlying = `${spec.base}${spec.quote}`;
+    const invSym = `${spec.quote}${spec.base}`;
+    if (!PAIRS[invSym]) {
+      const qc = getQuoteConfig(spec.quote, spec.base);
+      PAIRS[invSym] = {
+        symbol: invSym, lhs: spec.quote, rhs: spec.base, base: spec.quote, quote: spec.base,
+        name: `${spec.quote}/${spec.base}`, group: spec.group,
+        label: `${spec.quote}/${spec.base} (LHS: ${spec.quote} | RHS: ${spec.base})`,
+        spotLag: spec.spotLag || 2, pipSize: qc.pipSize, quoteDecimals: qc.quoteDecimals, pipDecimals: qc.pipDecimals,
+        isInverted: true, underlyingPair: underlying, typicalSpreadPips: getDefaultSpreads(spec.quote, spec.base)
+      };
+    }
+  }
 
   const STANDARD_TENORS = ['ON', 'TN', 'SN', '1W', '2W', '3W', '1M', '2M', '3M', '6M', '9M', '1Y', '2Y', '3Y', '5Y'];
 
@@ -255,6 +259,68 @@ const CIP_CLIENT = (() => {
     }
   ];
 
+  const SECONDARY_REGIME_RATES = {
+    '2019-10-15': {
+      NZD: { ON: 1.00, '1M': 1.02, '3M': 1.05, '6M': 1.08, '1Y': 1.10, '2Y': 1.10, '3Y': 1.15, '5Y': 1.25 },
+      SEK: { ON: -0.25, '1M': -0.22, '3M': -0.15, '6M': -0.10, '1Y': -0.05, '2Y': 0.00, '3Y': 0.05, '5Y': 0.15 },
+      NOK: { ON: 1.50, '1M': 1.55, '3M': 1.65, '6M': 1.70, '1Y': 1.70, '2Y': 1.65, '3Y': 1.60, '5Y': 1.60 },
+      DKK: { ON: -0.75, '1M': -0.72, '3M': -0.68, '6M': -0.65, '1Y': -0.60, '2Y': -0.55, '3Y': -0.50, '5Y': -0.40 },
+      PLN: { ON: 1.50, '1M': 1.55, '3M': 1.70, '6M': 1.75, '1Y': 1.80, '2Y': 1.85, '3Y': 1.90, '5Y': 2.00 },
+      CZK: { ON: 2.00, '1M': 2.05, '3M': 2.15, '6M': 2.20, '1Y': 2.15, '2Y': 2.00, '3Y': 1.95, '5Y': 1.95 },
+      HUF: { ON: 0.90, '1M': 0.95, '3M': 1.05, '6M': 1.15, '1Y': 1.30, '2Y': 1.50, '3Y': 1.70, '5Y': 2.00 },
+      RON: { ON: 2.50, '1M': 2.65, '3M': 3.00, '6M': 3.15, '1Y': 3.30, '2Y': 3.50, '3Y': 3.70, '5Y': 4.00 },
+      AED: { ON: 2.05, '1M': 2.05, '3M': 2.20, '6M': 2.15, '1Y': 1.95, '2Y': 1.85, '3Y': 1.88, '5Y': 1.95 }
+    },
+    '2020-04-15': {
+      NZD: { ON: 0.25, '1M': 0.28, '3M': 0.30, '6M': 0.35, '1Y': 0.40, '2Y': 0.48, '3Y': 0.58, '5Y': 0.78 },
+      SEK: { ON: 0.00, '1M': 0.02, '3M': 0.05, '6M': 0.08, '1Y': 0.10, '2Y': 0.15, '3Y': 0.20, '5Y': 0.30 },
+      NOK: { ON: 0.25, '1M': 0.30, '3M': 0.40, '6M': 0.45, '1Y': 0.50, '2Y': 0.55, '3Y': 0.65, '5Y': 0.85 },
+      DKK: { ON: -0.60, '1M': -0.58, '3M': -0.50, '6M': -0.42, '1Y': -0.35, '2Y': -0.30, '3Y': -0.25, '5Y': -0.10 },
+      PLN: { ON: 0.50, '1M': 0.55, '3M': 0.65, '6M': 0.70, '1Y': 0.75, '2Y': 0.90, '3Y': 1.05, '5Y': 1.30 },
+      CZK: { ON: 0.50, '1M': 0.52, '3M': 0.55, '6M': 0.60, '1Y': 0.65, '2Y': 0.75, '3Y': 0.90, '5Y': 1.10 },
+      HUF: { ON: 0.90, '1M': 0.95, '3M': 1.05, '6M': 1.15, '1Y': 1.25, '2Y': 1.45, '3Y': 1.65, '5Y': 2.00 },
+      RON: { ON: 2.00, '1M': 2.15, '3M': 2.45, '6M': 2.60, '1Y': 2.75, '2Y': 3.00, '3Y': 3.25, '5Y': 3.60 },
+      AED: { ON: 0.25, '1M': 0.35, '3M': 0.45, '6M': 0.50, '1Y': 0.55, '2Y': 0.65, '3Y': 0.75, '5Y': 0.95 }
+    },
+    '2023-10-15': {
+      NZD: { ON: 5.50, '1M': 5.55, '3M': 5.65, '6M': 5.70, '1Y': 5.65, '2Y': 5.30, '3Y': 5.05, '5Y': 4.90 },
+      SEK: { ON: 4.00, '1M': 4.02, '3M': 4.08, '6M': 4.10, '1Y': 3.95, '2Y': 3.50, '3Y': 3.25, '5Y': 3.05 },
+      NOK: { ON: 4.25, '1M': 4.35, '3M': 4.55, '6M': 4.65, '1Y': 4.60, '2Y': 4.25, '3Y': 4.00, '5Y': 3.85 },
+      DKK: { ON: 3.60, '1M': 3.62, '3M': 3.67, '6M': 3.72, '1Y': 3.65, '2Y': 3.20, '3Y': 2.95, '5Y': 2.75 },
+      PLN: { ON: 5.75, '1M': 5.72, '3M': 5.68, '6M': 5.60, '1Y': 5.45, '2Y': 5.10, '3Y': 4.95, '5Y': 4.90 },
+      CZK: { ON: 7.00, '1M': 6.95, '3M': 6.80, '6M': 6.45, '1Y': 5.85, '2Y': 5.05, '3Y': 4.65, '5Y': 4.45 },
+      HUF: { ON: 13.00, '1M': 12.60, '3M': 11.90, '6M': 10.90, '1Y': 9.80, '2Y': 8.60, '3Y': 8.00, '5Y': 7.50 },
+      RON: { ON: 7.00, '1M': 6.40, '3M': 6.40, '6M': 6.48, '1Y': 6.60, '2Y': 6.50, '3Y': 6.45, '5Y': 6.50 },
+      AED: { ON: 5.52, '1M': 5.55, '3M': 5.65, '6M': 5.70, '1Y': 5.65, '2Y': 5.30, '3Y': 5.10, '5Y': 4.95 }
+    },
+    '2024-09-15': {
+      NZD: { ON: 5.25, '1M': 5.10, '3M': 4.90, '6M': 4.60, '1Y': 4.20, '2Y': 3.90, '3Y': 3.85, '5Y': 3.90 },
+      SEK: { ON: 3.25, '1M': 3.18, '3M': 3.05, '6M': 2.80, '1Y': 2.50, '2Y': 2.25, '3Y': 2.20, '5Y': 2.25 },
+      NOK: { ON: 4.50, '1M': 4.55, '3M': 4.65, '6M': 4.55, '1Y': 4.30, '2Y': 3.95, '3Y': 3.80, '5Y': 3.75 },
+      DKK: { ON: 3.15, '1M': 3.10, '3M': 3.00, '6M': 2.80, '1Y': 2.55, '2Y': 2.20, '3Y': 2.10, '5Y': 2.05 },
+      PLN: { ON: 5.75, '1M': 5.80, '3M': 5.85, '6M': 5.80, '1Y': 5.55, '2Y': 5.15, '3Y': 4.95, '5Y': 4.90 },
+      CZK: { ON: 4.50, '1M': 4.40, '3M': 4.25, '6M': 4.00, '1Y': 3.70, '2Y': 3.45, '3Y': 3.40, '5Y': 3.45 },
+      HUF: { ON: 6.75, '1M': 6.65, '3M': 6.50, '6M': 6.30, '1Y': 6.05, '2Y': 5.85, '3Y': 5.85, '5Y': 6.00 },
+      RON: { ON: 6.50, '1M': 5.60, '3M': 5.55, '6M': 5.60, '1Y': 5.65, '2Y': 5.75, '3Y': 5.85, '5Y': 6.05 },
+      AED: { ON: 5.05, '1M': 5.02, '3M': 4.90, '6M': 4.70, '1Y': 4.35, '2Y': 4.05, '3Y': 3.95, '5Y': 3.90 }
+    },
+    '2026-default': {
+      NZD: { ON: 3.50, '1M': 3.50, '3M': 3.48, '6M': 3.45, '1Y': 3.45, '2Y': 3.55, '3Y': 3.65, '5Y': 3.85 },
+      SEK: { ON: 2.25, '1M': 2.25, '3M': 2.22, '6M': 2.20, '1Y': 2.20, '2Y': 2.28, '3Y': 2.38, '5Y': 2.52 },
+      NOK: { ON: 4.00, '1M': 4.00, '3M': 3.98, '6M': 3.92, '1Y': 3.85, '2Y': 3.80, '3Y': 3.82, '5Y': 3.90 },
+      DKK: { ON: 2.10, '1M': 2.10, '3M': 2.08, '6M': 2.06, '1Y': 2.06, '2Y': 2.10, '3Y': 2.16, '5Y': 2.30 },
+      PLN: { ON: 5.00, '1M': 5.00, '3M': 4.95, '6M': 4.85, '1Y': 4.75, '2Y': 4.65, '3Y': 4.65, '5Y': 4.75 },
+      CZK: { ON: 3.50, '1M': 3.50, '3M': 3.48, '6M': 3.45, '1Y': 3.42, '2Y': 3.45, '3Y': 3.50, '5Y': 3.65 },
+      HUF: { ON: 6.25, '1M': 6.25, '3M': 6.20, '6M': 6.10, '1Y': 5.95, '2Y': 5.85, '3Y': 5.85, '5Y': 6.00 },
+      RON: { ON: 6.00, '1M': 5.95, '3M': 5.90, '6M': 5.85, '1Y': 5.85, '2Y': 5.90, '3Y': 6.00, '5Y': 6.20 },
+      AED: { ON: 4.14, '1M': 4.14, '3M': 4.14, '6M': 4.14, '1Y': 4.14, '2Y': 4.10, '3Y': 4.08, '5Y': 4.12 }
+    }
+  };
+  for (const reg of HISTORICAL_REGIMES) {
+    const sec = SECONDARY_REGIME_RATES[reg.date] || SECONDARY_REGIME_RATES['2026-default'];
+    Object.assign(reg.rates, sec);
+  }
+
   const BASELINE_SPOTS = {
     EURUSD: [
       { date: '2019-10-15', rate: 1.1030 }, { date: '2020-04-15', rate: 1.0910 }, { date: '2022-06-15', rate: 1.0440 },
@@ -302,8 +368,60 @@ const CIP_CLIENT = (() => {
       { date: '2019-10-15', rate: 0.91100 }, { date: '2020-04-15', rate: 0.94931 }, { date: '2023-10-15', rate: 1.04756 },
       { date: '2024-09-15', rate: 1.06530 }, { date: '2026-08-25', rate: 1.06826 }, { date: '2026-10-28', rate: 1.08143 },
       { date: '2026-11-19', rate: 1.07968 }, { date: '2026-11-26', rate: 1.09254 }
+    ],
+    EURJPY: [
+      { date: '2019-10-15', rate: 120.10 }, { date: '2023-10-15', rate: 157.50 }, { date: '2024-09-15', rate: 156.10 }, { date: '2026-11-30', rate: 173.91 }
+    ],
+    EURCAD: [
+      { date: '2019-10-15', rate: 1.4560 }, { date: '2023-10-15', rate: 1.4362 }, { date: '2024-09-15', rate: 1.5058 }, { date: '2026-11-30', rate: 1.5554 }
+    ],
+    EURAUD: [
+      { date: '2019-10-15', rate: 1.6340 }, { date: '2023-10-15', rate: 1.6700 }, { date: '2024-09-15', rate: 1.6525 }, { date: '2026-11-30', rate: 1.6479 }
+    ],
+    EURNZD: [
+      { date: '2019-10-15', rate: 1.7508 }, { date: '2023-10-15', rate: 1.7894 }, { date: '2024-09-15', rate: 1.7942 }, { date: '2026-11-30', rate: 2.0070 }
+    ],
+    EURSEK: [
+      { date: '2019-10-15', rate: 10.7850 }, { date: '2023-10-15', rate: 11.5320 }, { date: '2024-09-15', rate: 11.3450 }, { date: '2026-11-30', rate: 11.2320 }
+    ],
+    EURNOK: [
+      { date: '2019-10-15', rate: 10.1200 }, { date: '2023-10-15', rate: 11.4950 }, { date: '2024-09-15', rate: 11.7950 }, { date: '2026-11-30', rate: 10.7135 }
+    ],
+    EURDKK: [
+      { date: '2019-10-15', rate: 7.4695 }, { date: '2023-10-15', rate: 7.4585 }, { date: '2024-09-15', rate: 7.4605 }, { date: '2026-11-30', rate: 7.4736 }
+    ],
+    EURPLN: [
+      { date: '2019-10-15', rate: 4.2980 }, { date: '2023-10-15', rate: 4.4650 }, { date: '2024-09-15', rate: 4.2810 }, { date: '2026-11-30', rate: 4.4740 }
+    ],
+    EURCZK: [
+      { date: '2019-10-15', rate: 25.7200 }, { date: '2023-10-15', rate: 24.6400 }, { date: '2024-09-15', rate: 25.1200 }, { date: '2026-11-30', rate: 24.4090 }
+    ],
+    EURHUF: [
+      { date: '2019-10-15', rate: 331.50 }, { date: '2023-10-15', rate: 386.80 }, { date: '2024-09-15', rate: 394.50 }, { date: '2026-11-30', rate: 369.65 }
+    ],
+    EURRON: [
+      { date: '2019-10-15', rate: 4.7560 }, { date: '2023-10-15', rate: 4.9680 }, { date: '2024-09-15', rate: 4.9740 }, { date: '2026-11-30', rate: 5.3445 }
+    ],
+    EURAED: [
+      { date: '2019-10-15', rate: 4.0508 }, { date: '2023-10-15', rate: 3.8641 }, { date: '2024-09-15', rate: 4.0722 }, { date: '2026-11-30', rate: 3.9994 }
     ]
   };
+
+  function interpolateSpotSeries(list, dateStr) {
+    const sorted = [...list].sort((a, b) => new Date(a.date) - new Date(b.date));
+    if (dateStr <= sorted[0].date) return sorted[0].rate;
+    if (dateStr >= sorted[sorted.length - 1].date) return sorted[sorted.length - 1].rate;
+    for (let i = 0; i < sorted.length - 1; i++) {
+      const d1 = new Date(sorted[i].date).getTime();
+      const d2 = new Date(sorted[i + 1].date).getTime();
+      const cur = new Date(dateStr).getTime();
+      if (cur >= d1 && cur <= d2) {
+        const alpha = (cur - d1) / (d2 - d1);
+        return sorted[i].rate + alpha * (sorted[i + 1].rate - sorted[i].rate);
+      }
+    }
+    return sorted[sorted.length - 1].rate;
+  }
 
   function getSpotRate(pairKey, dateStr, customSpot = null) {
     if (customSpot != null && !isNaN(parseFloat(customSpot)) && parseFloat(customSpot) > 0) {
@@ -311,23 +429,23 @@ const CIP_CLIENT = (() => {
     }
 
     const pair = PAIRS[pairKey] || PAIRS.EURUSD;
-    const list = BASELINE_SPOTS[pairKey] || BASELINE_SPOTS.EURUSD;
-    const sorted = [...list].sort((a, b) => new Date(a.date) - new Date(b.date));
-
-    if (dateStr <= sorted[0].date) return sorted[0].rate;
-    if (dateStr >= sorted[sorted.length - 1].date) return sorted[sorted.length - 1].rate;
-
-    for (let i = 0; i < sorted.length - 1; i++) {
-      const d1 = new Date(sorted[i].date).getTime();
-      const d2 = new Date(sorted[i + 1].date).getTime();
-      const cur = new Date(dateStr).getTime();
-      if (cur >= d1 && cur <= d2) {
-        const alpha = (cur - d1) / (d2 - d1);
-        const val = sorted[i].rate + alpha * (sorted[i + 1].rate - sorted[i].rate);
-        return parseFloat(val.toFixed(pair.quoteDecimals));
-      }
+    if (BASELINE_SPOTS[pairKey]) {
+      return parseFloat(interpolateSpotSeries(BASELINE_SPOTS[pairKey], dateStr).toFixed(pair.quoteDecimals));
     }
-    return sorted[sorted.length - 1].rate;
+    if (pair.isInverted && pair.underlyingPair && BASELINE_SPOTS[pair.underlyingPair]) {
+      return parseFloat((1 / interpolateSpotSeries(BASELINE_SPOTS[pair.underlyingPair], dateStr)).toFixed(pair.quoteDecimals));
+    }
+    const getEurTo = (ccy) => {
+      if (ccy === 'EUR') return 1.0;
+      if (BASELINE_SPOTS[`EUR${ccy}`]) return interpolateSpotSeries(BASELINE_SPOTS[`EUR${ccy}`], dateStr);
+      return 1.0;
+    };
+    const eurToBase = getEurTo(pair.base);
+    const eurToQuote = getEurTo(pair.quote);
+    if (eurToBase > 0 && eurToQuote > 0) {
+      return parseFloat((eurToQuote / eurToBase).toFixed(pair.quoteDecimals));
+    }
+    return parseFloat(interpolateSpotSeries(BASELINE_SPOTS.EURUSD, dateStr).toFixed(pair.quoteDecimals));
   }
 
   function getYieldCurve(ccy, dateStr) {
@@ -431,10 +549,12 @@ const CIP_CLIENT = (() => {
   function getBasisBps(pairKey, dateStr, tenor) {
     const pair = PAIRS[pairKey] || PAIRS.EURUSD;
     const lookupKey = pair.underlyingPair || pairKey;
+    const isUsdPair = (pair.base === 'USD' || pair.quote === 'USD');
+    const defaultBasis = isUsdPair ? -8 : 0;
     const sorted = [...HISTORICAL_REGIMES].sort((a, b) => new Date(a.date) - new Date(b.date));
-    let b = (sorted[0].basisBps && sorted[0].basisBps[lookupKey] != null) ? sorted[0].basisBps[lookupKey] : -15;
+    let b = (sorted[0].basisBps && sorted[0].basisBps[lookupKey] != null) ? sorted[0].basisBps[lookupKey] : defaultBasis;
     if (dateStr >= sorted[sorted.length - 1].date) {
-      b = (sorted[sorted.length - 1].basisBps && sorted[sorted.length - 1].basisBps[lookupKey] != null) ? sorted[sorted.length - 1].basisBps[lookupKey] : -15;
+      b = (sorted[sorted.length - 1].basisBps && sorted[sorted.length - 1].basisBps[lookupKey] != null) ? sorted[sorted.length - 1].basisBps[lookupKey] : defaultBasis;
     } else {
       for (let i = 0; i < sorted.length - 1; i++) {
         const t1 = new Date(sorted[i].date).getTime();
@@ -442,8 +562,8 @@ const CIP_CLIENT = (() => {
         const cur = new Date(dateStr).getTime();
         if (cur >= t1 && cur <= t2) {
           const w = (cur - t1) / (t2 - t1);
-          const b1 = (sorted[i].basisBps && sorted[i].basisBps[lookupKey] != null) ? sorted[i].basisBps[lookupKey] : -15;
-          const b2 = (sorted[i + 1].basisBps && sorted[i + 1].basisBps[lookupKey] != null) ? sorted[i + 1].basisBps[lookupKey] : -15;
+          const b1 = (sorted[i].basisBps && sorted[i].basisBps[lookupKey] != null) ? sorted[i].basisBps[lookupKey] : defaultBasis;
+          const b2 = (sorted[i + 1].basisBps && sorted[i + 1].basisBps[lookupKey] != null) ? sorted[i + 1].basisBps[lookupKey] : defaultBasis;
           b = b1 + w * (b2 - b1);
           break;
         }
