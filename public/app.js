@@ -293,19 +293,19 @@ function syncAllSelects(pairSymbol) {
     if (lblCustomQuote) lblCustomQuote.textContent = quote;
 
     // Institutional Nomenclature:
-    // LHS = Client SELLS base / BUYS quote (Quoted in Base:Terms, e.g. EUR:USD)
-    // RHS = Client BUYS base / SELLS quote (Quoted in Terms:Base, e.g. USD:EUR)
+    // LHS = Client SELLS base / BUYS quote (Quoted in Base/Terms, e.g. EUR/USD)
+    // RHS = Client BUYS base / SELLS quote (Quoted in Terms/Base, e.g. USD/EUR)
     const curVal = fxfaDirection ? fxfaDirection.value : 'LHS';
     if (fxfaDirection) {
       fxfaDirection.innerHTML = `
-        <option value="LHS">LHS — Client Sells ${base} / Buys ${quote} (Quoted in ${base}:${quote})</option>
-        <option value="RHS">RHS — Client Buys ${base} / Sells ${quote} (Quoted in ${quote}:${base})</option>
+        <option value="LHS">LHS — Client Sells ${base} / Buys ${quote} (Quoted in ${base}/${quote})</option>
+        <option value="RHS">RHS — Client Buys ${base} / Sells ${quote} (Quoted in ${quote}/${base})</option>
       `;
       fxfaDirection.value = (curVal === 'RHS') ? 'RHS' : 'LHS';
     }
 
-    if (lblLhsClientRole) lblLhsClientRole.textContent = `Client Sells ${base} / Buys ${quote} (${base}:${quote})`;
-    if (lblRhsClientRole) lblRhsClientRole.textContent = `Client Buys ${base} / Sells ${quote} (${quote}:${base})`;
+    if (lblLhsClientRole) lblLhsClientRole.textContent = `Client Sells ${base} / Buys ${quote} (${base}/${quote})`;
+    if (lblRhsClientRole) lblRhsClientRole.textContent = `Client Buys ${base} / Sells ${quote} (${quote}/${base})`;
   }
 }
 
@@ -371,14 +371,30 @@ async function init() {
       AVAILABLE_PAIRS = Object.values(CIP_CLIENT.PAIRS);
     }
 
+    // Only expose clean canonical major-coupled pairs in dropdowns (no inverted duplicates)
+    const canonicalPairs = AVAILABLE_PAIRS.filter(p => !p.isInverted);
+    const groups = [
+      { key: 'EUR', label: 'EUR PAIRS' },
+      { key: 'GBP', label: 'GBP PAIRS' },
+      { key: 'USD', label: 'USD PAIRS' }
+    ];
+
     const selects = [frdPairSelect, compPairSelect, histPairSelect, fxfaPairSelect];
     selects.forEach(select => {
+      if (!select) return;
       select.innerHTML = '';
-      AVAILABLE_PAIRS.forEach(p => {
-        const opt = document.createElement('option');
-        opt.value = p.symbol;
-        opt.textContent = `${p.name}`;
-        select.appendChild(opt);
+      groups.forEach(g => {
+        const groupPairs = canonicalPairs.filter(p => (p.group || p.base) === g.key);
+        if (groupPairs.length === 0) return;
+        const optgroup = document.createElement('optgroup');
+        optgroup.label = g.label;
+        groupPairs.forEach(p => {
+          const opt = document.createElement('option');
+          opt.value = p.symbol;
+          opt.textContent = p.name;
+          optgroup.appendChild(opt);
+        });
+        select.appendChild(optgroup);
       });
     });
 
