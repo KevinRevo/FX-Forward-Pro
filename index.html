@@ -97,6 +97,15 @@
               <select id="fxfa-pair-select" class="bbg-select"></select>
             </div>
 
+            <!-- Quotation Side: LHS (Client sells base / buys quote) vs RHS (Client buys base / sells quote) -->
+            <div class="form-row" id="row-direction">
+              <label for="fxfa-direction">Quotation Side (LHS / RHS):</label>
+              <select id="fxfa-direction" class="bbg-select">
+                <option value="LHS" selected>LHS — Client Sells EUR / Buys USD (Quoted in EUR/USD)</option>
+                <option value="RHS">RHS — Client Buys EUR / Sells USD (Quoted in USD/EUR)</option>
+              </select>
+            </div>
+
             <!-- Trade Date, Time & Spot Rate (with custom override) -->
             <div class="form-row-dual">
               <div class="form-row">
@@ -183,15 +192,6 @@
             <div class="form-row" id="row-fixed-date" style="display: none;">
               <label for="fxfa-settle-date">Fixed Settlement Date:</label>
               <input type="date" id="fxfa-settle-date" class="bbg-input" autocomplete="off">
-            </div>
-
-            <!-- Quotation Side: LHS (Client sells base / buys quote @ Bid) vs RHS (Client buys base / sells quote @ Ask) -->
-            <div class="form-row" id="row-direction">
-              <label for="fxfa-direction">Quotation Side (LHS / RHS):</label>
-              <select id="fxfa-direction" class="bbg-select">
-                <option value="LHS">LHS — Client Sells EUR / Buys GBP (Bank Buys @ Bid)</option>
-                <option value="RHS" selected>RHS — Client Buys EUR / Sells GBP (Bank Sells @ Ask)</option>
-              </select>
             </div>
 
             <!-- Notional -->
@@ -628,7 +628,7 @@
     </footer>
   </div>
 
-  <script src="engine.js?v=20261201_1"></script>
-  <script src="app.js?v=20261126_4"></script>
+  <script src="engine.js?v=20261201_2"></script>
+  <script src="app.js?v=20261201_2"></script>
 </body>
 </html>
