@@ -203,7 +203,7 @@ const CIP_CLIENT = (() => {
         CAD: { ON: 3.10, '1M': 3.10, '3M': 3.05, '6M': 3.00, '1Y': 3.00, '2Y': 3.10, '3Y': 3.20, '5Y': 3.35 },
         AUD: { ON: 3.85, '1M': 3.85, '3M': 3.80, '6M': 3.80, '1Y': 3.80, '2Y': 3.85, '3Y': 3.95, '5Y': 4.10 }
       },
-      basisBps: { EURUSD: -18, GBPUSD: -9, USDJPY: -38, USDCHF: -12, USDCAD: -4, AUDUSD: -6, EURGBP: 0, EURCHF: 6 }
+      basisBps: { EURUSD: -18, GBPUSD: -9, USDJPY: -38, USDCHF: -14, USDCAD: -4, AUDUSD: -6, EURGBP: 0, EURCHF: 4 }
     },
     {
       date: '2026-08-25', // Bloomberg Interbank Benchmark Calibration (25 Aug 2026, SNB SARON -0.060%)
@@ -824,7 +824,8 @@ const CIP_CLIENT = (() => {
     const qRate = (options && options.quoteRate != null && !isNaN(parseFloat(options.quoteRate)))
       ? parseFloat(options.quoteRate)
       : interpolateRate(quoteCurve, days);
-    const xccy = applyXccy ? getBasisBps(pairKey, asOf, days > 90 ? '6M' : '3M') : 0;
+    const basisTenor = days > 540 ? '2Y' : (days > 270 ? '1Y' : (days > 90 ? '6M' : '3M'));
+    const xccy = applyXccy ? getBasisBps(pairKey, asOf, basisTenor) : 0;
 
     const fwd = calculateOutright(spot, bRate, qRate, days, baseCcy.dayCount, quoteCcy.dayCount, xccy, pairKey);
     const points = (fwd - spot) / pair.pipSize;
